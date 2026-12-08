@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpdesigner-lead-manager/lead-form",
+	"version": "1.1.0",
+	"title": "Lead Form",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "Show the Lead Manager enquiry form. Fields and colors are set under Lead Manager → Settings.",
+	"keywords": [ "contact", "enquiry", "lead", "form" ],
+	"textdomain": "wpdesigner-lead-manager",
+	"attributes": {
+		"showTitle": { "type": "boolean", "default": true },
+		"showIntro": { "type": "boolean", "default": true },
+		"title": { "type": "string", "default": "" },
+		"buttonText": { "type": "string", "default": "" },
+		"preset": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "wdlm-block-editor",
+	"style": "wdlm-form"
+}

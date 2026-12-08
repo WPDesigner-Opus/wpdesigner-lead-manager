@@ -1,0 +1,160 @@
+/* WPDesigner Lead Manager – enquiry form. All rules are scoped to .wdlm-form-wrap.
+ * Every color and size is a CSS custom property set from Settings → Form Style. */
+.wdlm-form-wrap {
+	--wdlm-primary: #2563eb;
+	--wdlm-button: #2563eb;
+	--wdlm-button-text: #ffffff;
+	--wdlm-button-hover: #1d4ed8;
+	--wdlm-button-hover-text: #ffffff;
+	--wdlm-width: 720px;
+	--wdlm-radius: 10px;
+	--wdlm-input-radius: 6px;
+	--wdlm-button-radius: 6px;
+	--wdlm-font-size: 16px;
+	--wdlm-padding: 32px;
+	--wdlm-form-bg: #ffffff;
+	--wdlm-form-border: #e2e8f0;
+	--wdlm-title: #0f172a;
+	--wdlm-text: #0f172a;
+	--wdlm-label: #0f172a;
+	--wdlm-muted: #64748b;
+	--wdlm-input-bg: #ffffff;
+	--wdlm-input-text: #0f172a;
+	--wdlm-border: #cbd5e1;
+	--wdlm-error: #b91c1c;
+	--wdlm-success: #047857;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--wdlm-width);
+	margin: 0 auto;
+	color: var(--wdlm-text);
+	font-size: var(--wdlm-font-size);
+	line-height: 1.5;
+}
+.wdlm-form-wrap *,
+.wdlm-form-wrap *::before,
+.wdlm-form-wrap *::after { box-sizing: border-box; }
+
+.wdlm-form-wrap .wdlm-form {
+	background: var(--wdlm-form-bg);
+	border: 1px solid var(--wdlm-form-border);
+	border-radius: var(--wdlm-radius);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+	padding: clamp(min(18px, var(--wdlm-padding)), 4vw, var(--wdlm-padding));
+	margin: 0;
+}
+.wdlm-form-wrap.wdlm-shadow-none .wdlm-form { box-shadow: none; }
+.wdlm-form-wrap.wdlm-shadow-strong .wdlm-form { box-shadow: 0 2px 4px rgba(15, 23, 42, .08), 0 18px 48px rgba(15, 23, 42, .18); }
+.wdlm-form-wrap .wdlm-form-title { margin: 0 0 6px; font-size: 1.5em; line-height: 1.25; color: var(--wdlm-title); }
+.wdlm-form-wrap .wdlm-form-intro { margin: 0 0 20px; color: var(--wdlm-muted); }
+
+.wdlm-form-wrap .wdlm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.wdlm-form-wrap .wdlm-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wdlm-form-wrap .wdlm-field-full { grid-column: 1 / -1; }
+.wdlm-form-wrap.wdlm-cols-1 .wdlm-grid { grid-template-columns: 1fr; }
+.wdlm-form-wrap fieldset.wdlm-field { border: 0; padding: 0; margin: 0; }
+.wdlm-form-wrap fieldset.wdlm-field legend { padding: 0; margin-bottom: 6px; font-weight: 600; font-size: .9375em; color: var(--wdlm-label); }
+.wdlm-form-wrap .wdlm-radios { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.wdlm-form-wrap .wdlm-help { color: var(--wdlm-muted); font-size: .8125em; }
+
+.wdlm-form-wrap label { font-weight: 600; font-size: .9375em; color: var(--wdlm-label); }
+.wdlm-form-wrap .wdlm-req { color: var(--wdlm-error); }
+.wdlm-form-wrap .wdlm-optional { color: var(--wdlm-muted); font-weight: 400; font-size: .875em; }
+
+.wdlm-form-wrap input[type="text"],
+.wdlm-form-wrap input[type="email"],
+.wdlm-form-wrap input[type="tel"],
+.wdlm-form-wrap input[type="number"],
+.wdlm-form-wrap input[type="date"],
+.wdlm-form-wrap select,
+.wdlm-form-wrap textarea {
+	width: 100%;
+	min-height: 46px;
+	padding: 10px 12px;
+	font: inherit;
+	color: var(--wdlm-input-text);
+	background-color: var(--wdlm-input-bg);
+	border: 1px solid var(--wdlm-border);
+	border-radius: var(--wdlm-input-radius);
+	box-shadow: none;
+	transition: border-color .15s, box-shadow .15s;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.wdlm-form-wrap select {
+	background-image: linear-gradient(45deg, transparent 50%, var(--wdlm-muted) 50%), linear-gradient(135deg, var(--wdlm-muted) 50%, transparent 50%);
+	background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+	background-size: 5px 5px;
+	background-repeat: no-repeat;
+	padding-right: 34px;
+}
+.wdlm-form-wrap textarea { min-height: 120px; resize: vertical; }
+.wdlm-form-wrap ::placeholder { color: var(--wdlm-muted); opacity: .85; }
+.wdlm-form-wrap select option { color: #0f172a; background: #fff; }
+.wdlm-form-wrap input:focus,
+.wdlm-form-wrap select:focus,
+.wdlm-form-wrap textarea:focus {
+	outline: none;
+	border-color: var(--wdlm-primary);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wdlm-primary) 25%, transparent);
+}
+.wdlm-form-wrap [aria-invalid="true"] { border-color: var(--wdlm-error) !important; }
+.wdlm-form-wrap .wdlm-error { color: var(--wdlm-error); font-size: .875em; min-height: 0; }
+.wdlm-form-wrap .wdlm-error:empty { display: none; }
+
+.wdlm-form-wrap .wdlm-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; cursor: pointer; color: var(--wdlm-text); }
+.wdlm-form-wrap .wdlm-check input { width: 20px; height: 20px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--wdlm-primary); }
+.wdlm-form-wrap .wdlm-check a { color: var(--wdlm-primary); }
+
+.wdlm-form-wrap .wdlm-actions { margin-top: 20px; display: flex; }
+.wdlm-form-wrap.wdlm-align-center .wdlm-actions { justify-content: center; }
+.wdlm-form-wrap.wdlm-align-right .wdlm-actions { justify-content: flex-end; }
+.wdlm-form-wrap.wdlm-btn-full .wdlm-submit { width: 100%; }
+.wdlm-form-wrap .wdlm-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	min-width: 180px;
+	padding: 12px 26px;
+	font: inherit;
+	font-weight: 600;
+	color: var(--wdlm-button-text);
+	background: var(--wdlm-button);
+	border: 0;
+	border-radius: var(--wdlm-button-radius);
+	cursor: pointer;
+	transition: background-color .15s, color .15s, transform .05s;
+}
+.wdlm-form-wrap .wdlm-submit:hover,
+.wdlm-form-wrap .wdlm-submit:focus-visible { background: var(--wdlm-button-hover); color: var(--wdlm-button-hover-text); }
+.wdlm-form-wrap .wdlm-submit:active { transform: translateY(1px); }
+.wdlm-form-wrap .wdlm-submit:focus-visible { outline: 3px solid color-mix(in srgb, var(--wdlm-button) 40%, transparent); outline-offset: 2px; }
+.wdlm-form-wrap .wdlm-submit[disabled] { opacity: .7; cursor: wait; }
+.wdlm-form-wrap .wdlm-submit.is-loading::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: wdlm-spin .7s linear infinite;
+}
+@keyframes wdlm-spin { to { transform: rotate(360deg); } }
+
+.wdlm-form-wrap .wdlm-notice { padding: 12px 14px; border-radius: var(--wdlm-input-radius); margin-bottom: 16px; font-weight: 500; }
+.wdlm-form-wrap .wdlm-notice.is-success { background: #ecfdf5; color: var(--wdlm-success); border: 1px solid #a7f3d0; }
+.wdlm-form-wrap .wdlm-notice.is-error { background: #fef2f2; color: var(--wdlm-error); border: 1px solid #fecaca; }
+
+.wdlm-form-wrap .wdlm-form.is-done > :not(.wdlm-notice):not(.wdlm-form-title) { display: none; }
+
+.wdlm-form-wrap .wdlm-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+
+@media (max-width: 640px) {
+	.wdlm-form-wrap .wdlm-grid { grid-template-columns: 1fr; }
+	.wdlm-form-wrap .wdlm-submit { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.wdlm-form-wrap * { transition: none !important; animation: none !important; }
+}

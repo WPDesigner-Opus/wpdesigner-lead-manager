@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<ruleset name="WPDesigner Lead Manager">
+	<description>WordPress Coding Standards for the plugin (development only, not shipped).</description>
+	<file>..</file>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.4"/>
+	<rule ref="WordPress">
+		<!-- The plugin owns custom tables: every query goes through $wpdb->prepare(); statistics are cached in versioned transients. -->
+		<exclude name="WordPress.DB.DirectDatabaseQuery.DirectQuery"/>
+		<exclude name="WordPress.DB.DirectDatabaseQuery.NoCaching"/>
+		<exclude name="WordPress.DB.DirectDatabaseQuery.SchemaChange"/>
+		<!-- Style preferences. -->
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
+		<exclude name="Squiz.Commenting.FileComment.WrongStyle"/>
+		<!-- public/class-public.php holds class Frontend (\"Public\" is a reserved word). -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n"><properties><property name="text_domain" type="array"><element value="wpdesigner-lead-manager"/></property></properties></rule>
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>
